@@ -1,0 +1,103 @@
+# Entorno de desarrollo/pruebas de RankingDBA.
+# Credenciales exclusivamente de laboratorio; NO usar en producción.
+# Los scripts de inicialización de PostgreSQL, MySQL y MariaDB se montan en
+# /docker-entrypoint-initdb.d para preparar sus objetos en el primer arranque.
+name: rankingdba-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rankingdba
+      POSTGRES_PASSWORD: rankingdba_dev
+      POSTGRES_DB: rankingdba
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./Scripts_SQL/PostgreSQL:/docker-entrypoint-initdb.d:ro
+      - rankingdba_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rankingdba -d rankingdba"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev
+      MYSQL_ROOT_HOST: "%"
+    command: ["--performance-schema=ON"]
+    ports:
+      - "53306:3306"
+    volumes:
+      - ./Scripts_SQL/MySQL:/docker-entrypoint-initdb.d:ro
+      - rankingdba_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -uroot -proot_dev --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_dev
+    command: ["--performance-schema=ON"]
+    ports:
+      - "53307:3306"
+    volumes:
+      - ./Scripts_SQL/MariaDB:/docker-entrypoint-initdb.d:ro
+      - rankingdba_mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: oracle_dev
+      APP_USER: rankingdba
+      APP_USER_PASSWORD: rankingdba
+    ports:
+      - "51521:1521"
+    volumes:
+      - rankingdba_oracle:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'SELECT 1 FROM dual;' | sqlplus -s rankingdba/rankingdba@//localhost:1521/FREEPDB1 | grep -q 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+      start_period: 120s
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "RankingDBA_Dev1!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "51433:1433"
+    volumes:
+      - rankingdba_mssql:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'RankingDBA_Dev1!' -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  rankingdba_pg:
+  rankingdba_mysql:
+  rankingdba_mariadb:
+  rankingdba_oracle:
+  rankingdba_mssql:

@@ -1,0 +1,18 @@
+-- Programación opcional. No se ejecuta automáticamente al instalar.
+--
+-- Opción 1: Event Scheduler del servidor (si está habilitado por el administrador)
+--   SET GLOBAL event_scheduler = ON;
+--   CREATE EVENT IF NOT EXISTS rankingdba.ev_captura_fullprocesos
+--     ON SCHEDULE EVERY 1 DAY
+--     STARTS CURRENT_TIMESTAMP + INTERVAL 1 DAY
+--     DO CALL rankingdba.capturar_fullprocesos();
+--
+-- Opción 2: cron/systemd del sistema operativo usando el CLI de captura
+--   rankingdba-capture --provider mysql --no-password
+--   rankingdba-capture --provider mariadb --no-password
+--   Configura credenciales seguras del sistema (por ejemplo un archivo de opciones
+--   de MySQL o variables protegidas) para el usuario del temporizador.
+--   No guardes la contraseña en el archivo de configuración JSON.
+--
+-- La retención predeterminada es de 24 días y se configura en
+-- rankingdba.configuracion (id=1, dias_retencion).

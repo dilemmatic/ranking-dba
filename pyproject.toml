@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rankingdba"
+version = "1.1.0"
+description = "RankingDBA: ranking y captura de estadísticas para SQL Server, PostgreSQL, MySQL, MariaDB y Oracle"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+sqlserver = ["pyodbc>=5.0"]
+postgresql = ["psycopg[binary]>=3.1"]
+mysql = ["PyMySQL>=1.1", "cryptography>=41"]
+oracle = ["oracledb>=2.0"]
+dev = ["pytest>=8.0"]
+build = ["pyinstaller>=6.0"]
+
+[project.gui-scripts]
+rankingdba = "rankingdba.app:main"
+
+[project.scripts]
+rankingdba-capture = "rankingdba.capture:main"
+
+[tool.setuptools]
+py-modules = ["ranking"]
+
+[tool.setuptools.packages.find]
+include = ["rankingdba*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "ui: pruebas de interfaz Tk (requieren display o xvfb-run)",
+]

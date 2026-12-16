@@ -1,0 +1,23 @@
+-- Programación opcional. No se ejecuta automáticamente al instalar.
+--
+-- Opción 1: DBMS_SCHEDULER (requiere privilegios de administrador)
+--   BEGIN
+--     DBMS_SCHEDULER.CREATE_JOB(
+--       job_name => 'RANKINGDBA_CAPTURA',
+--       job_type => 'PLSQL_BLOCK',
+--       job_action => 'BEGIN RANKINGDBA.CAPTURAR_FULLPROCESOS; COMMIT; END;',
+--       start_date => SYSTIMESTAMP,
+--       repeat_interval => 'FREQ=DAILY;BYHOUR=23;BYMINUTE=30;BYSECOND=0',
+--       enabled => TRUE
+--     );
+--   END;
+--   /
+--
+-- Opción 2: cron/systemd del sistema operativo usando el CLI de captura
+--   rankingdba-capture --provider oracle --no-password
+--   Configura autenticación segura del sistema (por ejemplo Oracle Wallet o
+--   external authentication) para el usuario del temporizador.
+--   No guardes la contraseña en el archivo de configuración JSON.
+--
+-- La retención predeterminada es de 24 días y se configura en
+-- RANKINGDBA.CONFIGURACION (ID=1, DIAS_RETENCION).

@@ -1,0 +1,25 @@
+{
+  "current_day": [
+    {"nombre": "dbo.SP_ALTO", "execs": 20, "io": 2000, "io_avg": 100, "cpu": 200, "cpu_avg": 10},
+    {"nombre": "dbo.SP_MEDIO", "execs": 50, "io": 1500, "io_avg": 30, "cpu": 100, "cpu_avg": 2},
+    {"nombre": null, "execs": 5, "io": 50, "io_avg": 10, "cpu": 5, "cpu_avg": 1}
+  ],
+  "current_statements": [
+    {"txt": "SELECT A", "execs": 10, "io": 1000, "io_avg": 100, "cpu": 50, "cpu_avg": 5},
+    {"txt": "SELECT B", "execs": 20, "io": 600, "io_avg": 30, "cpu": 40, "cpu_avg": 2},
+    {"txt": "SELECT NUEVO", "execs": 5, "io": 50, "io_avg": 10, "cpu": 5, "cpu_avg": 1},
+    {"txt": "SELECT SIN IO", "execs": 1, "io": 0, "io_avg": 0, "cpu": 1, "cpu_avg": 1},
+    {"txt": null, "execs": 1, "io": 0, "io_avg": 0, "cpu": 1, "cpu_avg": 1}
+  ],
+  "previous_statements": [
+    {"txt": "SELECT A", "execs": 8, "io": 640, "io_avg": 80, "cpu": 40, "cpu_avg": 5},
+    {"txt": "SELECT B", "execs": 15, "io": 600, "io_avg": 40, "cpu": 30, "cpu_avg": 2},
+    {"txt": "SELECT RETIRADO", "execs": 3, "io": 900, "io_avg": 300, "cpu": 30, "cpu_avg": 10},
+    {"txt": "SELECT SIN IO", "execs": 1, "io": 0, "io_avg": 0, "cpu": 1, "cpu_avg": 1},
+    {"txt": null, "execs": 1, "io": 0, "io_avg": 0, "cpu": 1, "cpu_avg": 1}
+  ],
+  "statement_history_exact_capture": [
+    {"FechaCaptura": "2026-12-16T08:00:00", "ejecuciones": 10, "TotalIO": 1000, "TotalCPUms": 50, "PromedioIO": 100, "PromedioCPUms": 5},
+    {"FechaCaptura": "2026-12-16T23:30:00", "ejecuciones": 10, "TotalIO": 1000, "TotalCPUms": 50, "PromedioIO": 100, "PromedioCPUms": 5}
+  ]
+}

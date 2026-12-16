@@ -1,0 +1,17 @@
+-- Programación opcional. No se ejecuta automáticamente al instalar.
+--
+-- Opción 1: pg_cron (si está instalado y habilitado por el administrador)
+--   CREATE EXTENSION IF NOT EXISTS pg_cron;
+--   SELECT cron.schedule(
+--       'rankingdba-captura',
+--       '30 23 * * *',
+--       $$SELECT rankingdba.capturar_fullprocesos(24);$$
+--   );
+--
+-- Opción 2: cron/systemd del sistema operativo usando el CLI de captura
+--   rankingdba-capture --provider postgresql --no-password
+--   Configura .pgpass o un método de autenticación seguro para el usuario del temporizador.
+--   No guardes la contraseña en el archivo de configuración JSON.
+--
+-- La retención predeterminada es de 24 días; puedes pasar otro número de días
+-- como argumento de rankingdba.capturar_fullprocesos(dias), por ejemplo 30.
